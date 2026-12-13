@@ -1,0 +1,41 @@
+{
+  "ignorePatterns": [
+    {
+      "pattern": "https://github.com/matheuscordeiro-cyber/.*/issues/.*",
+      "reason": "Issue links may 404 if issue doesn't exist yet"
+    },
+    {
+      "pattern": "https://github.com/matheuscordeiro-cyber/.*/pull/.*",
+      "reason": "PR links may 404 if PR doesn't exist yet"
+    },
+    {
+      "pattern": "https://img.shields.io/.*",
+      "reason": "Badge URLs sometimes redirect"
+    },
+    {
+      "pattern": "https://readme-typing-svg.demolab.com/.*",
+      "reason": "Dynamic SVG generator"
+    },
+    {
+      "pattern": "https://streak-stats.demolab.com/.*",
+      "reason": "Dynamic SVG generator"
+    }
+  ],
+  "replacementPatterns": [
+    {
+      "pattern": "https://github.com/matheuscordeiro-cyber/([^/]+)/blob/main/(.*)",
+      "replacement": "https://github.com/matheuscordeiro-cyber/$1/blob/main/$2"
+    }
+  ],
+  "httpHeaders": [
+    {
+      "urls": ["https://github.com/*"],
+      "headers": {
+        "User-Agent": "Mozilla/5.0 (compatible; GitHub-Action)"
+      }
+    }
+  ],
+  "aliveStatusCodes": [200, 301, 302, 404],
+  "retryCount": 3,
+  "retryDelay": 1000
+}

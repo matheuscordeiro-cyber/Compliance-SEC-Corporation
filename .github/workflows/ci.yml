@@ -1,0 +1,151 @@
+name: CI — Compliance-SEC-Corporation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  validate-csv:
+    name: Validate CSV Files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check CSV structure and encoding
+        run: |
+          echo "=== Validating CSV files ==="
+          for f in \
+            02-gestao-de-ativos/inventario-ativos.csv \
+            03-gestao-de-riscos/matriz-de-riscos.csv \
+            05-iso-27001/soa-controles.csv \
+            06-nist-csf/perfil-atual-vs-alvo.csv \
+            07-lgpd/ropa.csv \
+            09-indicadores/KPIs-KRIs.csv; do
+            echo "Checking $f..."
+            # Check UTF-8
+            file -bi "$f" | grep -q 'charset=utf-8' || { echo "::error::$f not UTF-8"; exit 1; }
+            # Check non-empty
+            [[ $(wc -l < "$f") -gt 1 ]] || { echo "::error::$f empty or header only"; exit 1; }
+            # Check consistent columns
+            cols=$(head -1 "$f" | tr ',' '\n' | wc -l)
+            awk -F',' -v c="$cols" 'NF != c {print "Line " NR ": " NF " cols (expected " c ")"}' "$f" && exit 1 || true
+          done
+          echo "All CSV files valid"
+
+      - name: Verify specific CSV row counts
+        run: |
+          # Ativos: 40 + header = 41 lines
+          [[ $(wc -l < 02-gestao-de-ativos/inventario-ativos.csv) -eq 41 ]] || { echo "::error::inventario-ativos.csv deve ter 41 linhas"; exit 1; }
+          # Riscos: 30 + header = 31 lines
+          [[ $(wc -l < 03-gestao-de-riscos/matriz-de-riscos.csv) -eq 31 ]] || { echo "::error::matriz-de-riscos.csv deve ter 31 linhas"; exit 1; }
+          # Controles SoA: 93 + header = 94 lines
+          [[ $(wc -l < 05-iso-27001/soa-controles.csv) -eq 94 ]] || { echo "::error::soa-controles.csv deve ter 94 linhas"; exit 1; }
+          # NIST CSF: verifica se tem dados
+          [[ $(wc -l < 06-nist-csf/perfil-atual-vs-alvo.csv) -gt 10 ]] || { echo "::error::perfil-atual-vs-alvo.csv vazio"; exit 1; }
+          # ROPA: header + dados
+          [[ $(wc -l < 07-lgpd/ropa.csv) -gt 5 ]] || { echo "::error::ropa.csv vazio"; exit 1; }
+          # KPIs: header + 15 KPIs = 16
+          [[ $(wc -l < 09-indicadores/KPIs-KRIs.csv) -eq 16 ]] || { echo "::error::KPIs-KRIs.csv deve ter 16 linhas"; exit 1; }
+          echo "Row counts verified"
+
+  validate-docs:
+    name: Validate Documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check markdown links
+        uses: gaurav-nelson/github-action-markdown-link-check@v1
+        with:
+          use-quiet-mode: 'yes'
+          config-file: '.github/markdown-link-check-config.json'
+
+  check-structure:
+    name: Check Repository Structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required files
+        run: |
+          REQUIRED=(
+            "README.md"
+            "CHECKLIST-PRINTS.md"
+            "01-escopo-e-contexto/escopo-sgsi.md"
+            "01-escopo-e-contexto/contexto-organizacional.md"
+            "02-gestao-de-ativos/inventario-ativos.csv"
+            "02-gestao-de-ativos/inventario-ativos.md"
+            "03-gestao-de-riscos/matriz-de-riscos.csv"
+            "03-gestao-de-riscos/plano-de-tratamento.md"
+            "03-gestao-de-riscos/metodologia.md"
+            "04-politicas/PSI-politica-geral.md"
+            "04-politicas/controle-de-acesso.md"
+            "04-politicas/gestao-de-ativos.md"
+            "04-politicas/classificacao-da-informacao.md"
+            "04-politicas/gestao-rh.md"
+            "04-politicas/gestao-riscos.md"
+            "04-politicas/continuidade-negocio.md"
+            "04-politicas/seguranca-fisica.md"
+            "04-politicas/operacoes-seguranca.md"
+            "04-politicas/gestao-incidentes.md"
+            "04-politicas/desenvolvimento-seguro.md"
+            "04-politicas/fornecedores.md"
+            "04-politicas/privacidade-lgpd.md"
+            "04-politicas/auditoria-interna.md"
+            "05-iso-27001/soa-controles.csv"
+            "05-iso-27001/declaracao-de-aplicabilidade.md"
+            "06-nist-csf/perfil-atual-vs-alvo.csv"
+            "06-nist-csf/perfil-atual-vs-alvo.md"
+            "07-lgpd/ropa.csv"
+            "07-lgpd/bases-legais.md"
+            "07-lgpd/RIPD-modelo.md"
+            "07-lgpd/encarregado-dpo.md"
+            "07-lgpd/direitos-do-titular.md"
+            "07-lgpd/plano-de-resposta-a-incidente-com-dados-pessoais.md"
+            "08-gestao-de-incidentes/procedimento.md"
+            "08-gestao-de-incidentes/classificacao-de-severidade.md"
+            "09-indicadores/KPIs-KRIs.csv"
+            "09-indicadores/KPIs-KRIs.md"
+            "10-auditoria/checklist-auditoria-interna.md"
+            "10-auditoria/template-nao-conformidade.md"
+          )
+          for f in "${REQUIRED[@]}"; do
+            [[ -f "$f" ]] || { echo "::error::Missing: $f"; exit 1; }
+          done
+          echo "All required files present"
+
+      - name: Check for fictional data disclaimer
+        run: |
+          grep -r "fictício\|fictícia\|fictícios\|fictícias" \
+            README.md \
+            01-escopo-e-contexto/*.md \
+            02-gestao-de-ativos/*.md \
+            03-gestao-de-riscos/*.md \
+            04-politicas/*.md \
+            05-iso-27001/*.md \
+            06-nist-csf/*.md \
+            07-lgpd/*.md \
+            08-gestao-de-incidentes/*.md \
+            09-indicadores/*.md \
+            10-auditoria/*.md \
+            docs/*.md 2>/dev/null || {
+            echo "::warning::Disclaimer about fictional data not found in all docs"
+          }
+
+  secret-scan:
+    name: Secret Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: trufflesecurity/trufflehog@main
+        with:
+          path: ./
+          base: main
+          head: HEAD
+          extra_args: --fail --json

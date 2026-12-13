@@ -1,0 +1,9 @@
+﻿processo,titulares/dados,finalidade,base_a_validar,compartilhamento,retenção,segurança
+Cadastro comercial,contatos profissionais,contrato/relacionamento,art. 7: validar,CRM/cloud,contrato e prazo legal,RBAC/MFA
+Folha/RH,colaboradores,folha e obrigações,art. 7/11: validar,provedor folha,prazo legal,RBAC/criptografia
+Suporte,solicitante e logs,prestação de suporte,contrato/base a validar,service desk,necessidade,minimização
+Segurança,identidade/IP/logs,proteção e auditoria,base e proporcionalidade,SIEM/cloud,tabela aprovada,acesso restrito
+Marketing,contato e preferência,comunicação,consentimento/outra base,CRM/e-mail,revogação/prazo,opt-out
+Recrutamento,candidatos/currículos,seleção,base a validar,ATS/RH,prazo informado,acesso RH
+Acesso físico,visitantes,segurança patrimonial,base a avaliar,portaria,retenção proporcional,controle de acesso
+Analytics,eventos pseudonimizados,métricas,base a documentar,BI/cloud,minimizada,agregação

@@ -1,0 +1,80 @@
+name: Bug Report
+description: Relatar um bug em configuração, regra ou documentação
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Descrição do Bug
+        Descreva claramente o bug.
+  - type: textarea
+    id: description
+    attributes:
+      label: Descrição
+      placeholder: O que está acontecendo de errado?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para Reproduzir
+      placeholder: |
+        1. Vá para '...'
+        2. Execute '...'
+        3. Observe '...'
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento Esperado
+      placeholder: O que deveria acontecer
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Comportamento Atual
+      placeholder: O que acontece de fato
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidências
+      placeholder: |
+        - Logs relevantes (mascare IPs/usuários reais)
+        - Prints (salve em `images/` e referencie)
+        - Output de comandos
+  - type: input
+    id: os
+    attributes:
+      label: OS/Versão
+      placeholder: Ubuntu 22.04, Windows 11, etc.
+  - type: input
+    id: components
+    attributes:
+      label: Componentes
+      placeholder: pfSense 2.7, Wazuh 4.7, Suricata 7, etc.
+  - type: input
+    id: commit
+    attributes:
+      label: Commit/Versão
+      placeholder: Hash do commit ou tag
+  - type: textarea
+    id: context
+    attributes:
+      label: Contexto Adicional
+      placeholder: Qualquer outra informação relevante
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist antes de submeter
+      options:
+        - label: Não contém segredos (chaves, tokens, IPs públicos)
+          required: true
+        - label: Prints mascaram dados sensíveis
+          required: true
+        - label: Testou em ambiente isolado
+          required: true

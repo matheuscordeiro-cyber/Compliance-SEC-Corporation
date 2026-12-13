@@ -1,0 +1,35 @@
+name: Documentation Improvement
+description: Melhorar documentação existente
+title: "[DOCS] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Arquivo(s) Afetado(s)
+        Ex: `docs/07-sigma-rules.md`, `configs/wazuh/ossec.conf`
+  - type: textarea
+    id: issue
+    attributes:
+      label: O que precisa melhorar
+      placeholder: Erro, omissão, trecho confuso, exemplo desatualizado...
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Sugestão de Melhoria
+      placeholder: Como o texto/estrutura deveria ficar?
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Mantém tom profissional e direto
+          required: true
+        - label: Exemplos usam IPs RFC1918 / dados fictícios
+          required: true
+        - label: Links internos funcionam
+          required: true

@@ -1,0 +1,54 @@
+name: Feature Request
+description: Sugerir nova regra, configuração ou documento
+title: "[FEAT] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Resumo da Feature
+        Descreva brevemente o que você gostaria de adicionar.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema que resolve
+      placeholder: Qual lacuna ou necessidade esta feature atende?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Solução Proposta
+      placeholder: Como você imagina a implementação?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas Consideradas
+      placeholder: Outras abordagens que você avaliou
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - docs (documentação)
+        - configs (configurações pfSense/Wazuh/Suricata/Sysmon)
+        - detections/sigma (regras Sigma)
+        - detections/yara (regras YARA)
+        - playbooks (playbooks de resposta)
+        - scripts (scripts de validação)
+        - outro
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: Inclui testes/validação (Sigma compile, YARA syntax, etc.)
+          required: true
+        - label: Documentação atualizada (se aplicável)
+          required: true
+        - label: Não introduz segredos
+          required: true

@@ -1,0 +1,7 @@
+﻿função,maturidade_atual_fictícia,maturidade_alvo,ação prioritária,observação
+Govern,1,3,"Definir papéis, apetite de risco e política de segurança",Sem governança formal documentada
+Identify,2,3,"Completar inventário de ativos e ROPA LGPD",Inventário parcial; ROPA em rascunho
+Protect,2,3,"MFA universal, gestão de patch e backup testado",MFA parcial; SLA de patch não formalizado
+Detect,1,3,"Centralizar logs, definir casos de uso SIEM e regras Sigma",Logs dispersos; sem correlação ativa
+Respond,1,3,"Elaborar playbooks, tabletop e plano de comunicação",Sem playbooks; resposta ad-hoc
+Recover,1,3,"Definir RTO/RPO, testar restore e plano de continuidade",Sem RTO/RPO definidos; restore não testado

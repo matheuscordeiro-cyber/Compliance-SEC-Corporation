@@ -1,0 +1,8 @@
+﻿indicador,tipo,fórmula,meta proposta,fonte/frequência
+Ativos críticos inventariados,KPI,inventariados/descobertos,>=98%,CMDB mensal
+MFA privilegiado,KPI,contas MFA/contas privilegiadas,100%,IdP semanal
+Patch crítico no SLA,KPI,corrigidos/aplicáveis,>=95%,scanner semanal
+Restauração testada,KPI,workloads testados/total,100% anual,backup trimestral
+Riscos críticos vencidos,KRI,contagem,0,GRC mensal
+Incidentes de privacidade,KRI,contagem e impacto,tendência sem meta zero,DPO mensal
+Fornecedor único crítico,KRI,serviços sem alternativa,reduzir,Compras semestral
